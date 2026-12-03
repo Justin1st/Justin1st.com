@@ -22,14 +22,7 @@
     </header>
         <div id="under-header">
         <hr class="topHR">
-        <div class="container">
-            <div id="referralDrop" class="shape"></div>
-            <div id="servicesDrop" class="shape"></div>
-            <div id="aboutDrop" class="shape"></div>
-            <div id="projectsDrop" class="shape"></div>
-            <div id="skillsDrop" class="shape"></div>
-            <div id="contactDrop" class="shape"></div>
-        </div>
+        <div class="container"></div>
         <div id="Title">
             <h1>
                 Personal Technology 
@@ -59,16 +52,23 @@
                     <ul id="serviceHolder">
                         <li>
                             <div id="service1" class="service">
-                                <div>Free Consultation</div>
-                                <p>Whether in person or over the internet, go over what you would like to be done and how I can do it.</p>
-                                <p>Est. Time: 30 min.</p>
+                                <div>Build custom application</div>
+                                <p>Have any mundane, repetitive task that you dread doing while on the computer? I can turn that task into a program to do the work for you</p>
+                                <p>Price: Ranges</p>
                             </div>
                         </li>
                         <li>
                             <div id="service2" class="service">
                                 <div>General Computer Cleanup</div>
-                                <p>Will remove unneeded files and software that are cluttering your hardrive to optimize both memory and speed efficiency.</p>
-                                <p>Price: $40</p>
+                                <p>Will remove unneeded files and software that are cluttering your hardrive to optimize both memory and speed efficiency</p>
+                                <p>Price: $50</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div id="service3" class="service">
+                                <div>IT help</div>
+                                <p>Can help install new tech toys, fix broken ones or troubleshoot any tech related issue you may have</p>
+                                <p>Price: Ranges</p>
                             </div>
                         </li>
                     </ul>
@@ -77,16 +77,19 @@
                 <div id="about" class="hide-display">
                     <h2>About</h2>
                     <p>
-                        Hello, My name is Justin Furst and I graduated from Marquette University in 2018 with a B.S. in Computer Science.
+                        Graduated from Marquette University in 2018 with a B.S. in Computer Science
+                    </p>
+                    <p> 
+                        Current Software Engineer for <a href="https://www.plannotice.com/" target="_blank">Plan Notice</a> 
                     </p>
                     <p>
-                        I work for the McHenry County Circuit Clerk as a Software Developer / IT Specialist. 
-                    </p>
-                   <p>
-                        I captained Marquette's first ever Rocket League team and we took third in the inaugural <a href="https://youtu.be/AM8eA_cPmko?t=3803" target="_blank">Big East Invitational</a> (I'm Pudder).
+                        CTO of <a href="https://ecourtreporters.com/" target="_blank">eCourt Reporters</a>, an online platform to help law firms find and hire court reporters
                     </p>
                     <p>
-                        I appeared in a music video for one of my favorite bands here => <a href="https://youtu.be/zF7pAGqm9Fg?t=234" target="_blank">Click</a>
+                        Captained Marquette University's first ever Rocket League team and we took third in the inaugural <a href="https://youtu.be/AM8eA_cPmko?t=3803" target="_blank">Big East Invitational</a> (I'm Pudder)
+                    </p>
+                    <p>
+                        Appeared in a music video for one of my favorite bands here => <a href="https://youtu.be/zF7pAGqm9Fg?t=234" target="_blank">Click</a>
                     </p>
                     <div id="aboutFiller" class="filler"></div>
                 </div>                       
@@ -99,7 +102,13 @@
                     <h2>Projects</h2>
                     <div>
                         <p>
-                            Court Call monitors in the McHenry County Courthouse that displays important defendant information on screens to direct people to their proper courtrooms.
+                            Smart Chambers: A judicial time off management system
+                        </p>
+                        <p>
+                            PokéChatTCG: A Twitch chat bot that allows users to pull replicas of real pokémon cards directly in Twitch chat
+                        </p>
+                        <p>
+                            Whadu: A simple phone application to help you decide what to do next
                         </p>
                         <p>
                             This is my current recursive project → <a class="link" href="http://justin1st.com">Click</a>
@@ -131,7 +140,7 @@
                 <div id="contact" class="hide-display">
                     <h2>Contact</h2>
                     <p>The best way to contact me is by sending me an email at <a
-                            href="mailto:JustinLFurst@Gmail.com" target="_blank">JustinLFurst@Gmail.com</a>
+                            href="mailto:JustinLFurst@Gmail.com" target="_blank">JustinLFurst<wbr>@Gmail.com</a>
                              <!--Check out my resume → <a href="https://drive.google.com/open?id=1T1WfbJX4fwH89HucGaV5aBFBc0WI-y5J " target="_blank">Resume</a> -->
                     </p>
                                         <!--
@@ -150,6 +159,8 @@
                 <div>&copy; Justin Furst</div>
             </footer>
         </div>
+    <!-- Overlay for the drip / drop / splash animation (drawn by js.js) -->
+    <svg id="fx-layer" aria-hidden="true" focusable="false"><defs></defs></svg>
 </body>
 <script type="text/javascript" src="jquery-3.4.1.min.js"></script>
 <script type="text/javascript" src="js.js"></script>
