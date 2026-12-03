@@ -408,25 +408,42 @@ body {
       height: 100%;
       width: 100%;
       text-align: center;
+      display: flex;
+      justify-content: center;
   }
 
+  /* Each tab is 10% wide, but never narrower than its label (labels used to spill out and overlap) */
   #nav-span > div{
     float: none;
-    display: inline-block;     
+    flex: 0 0 auto;
     width: 10%;
+    min-width: max-content;
+    white-space: nowrap;
     padding: 0 .8em;
     position: relative;
   }
+
+  /* Tighter tabs so all six still fit on one row */
+  @media screen and (max-width: 950px) {
+    #nav-span > div{
+      padding: 0 .4em;
+    }
+  }
+
+  /* Phones / small tablets: see "Mobile layout" at the end of this file */
     #nav-span div  {
     color: black;
     cursor: pointer;
     text-shadow: 1px 1px whitesmoke;
 
   }
-  #nav-span div:hover {
-    color: whitesmoke !important;
-    cursor: pointer;
-    text-shadow: 2px 2px black !important;
+  /* Only real hover devices: on touch screens :hover "sticks" after a tap */
+  @media (hover: hover) {
+    #nav-span div:hover {
+      color: whitesmoke !important;
+      cursor: pointer;
+      text-shadow: 2px 2px black !important;
+    }
   }
 
 footer {
@@ -448,6 +465,8 @@ footer div{
 
 .tabs{
   cursor: pointer;
+  touch-action: manipulation; /* no double-tap-zoom delay on mobile */
+  -webkit-tap-highlight-color: transparent;
 }
 
   #nav-bar{
@@ -547,8 +566,19 @@ footer div{
     color: whitesmoke;
     font-weight: 200;
     margin-bottom: 0;
-    text-shadow: 1.5px 1.5px black;
+    text-shadow: 1px 1px black;
   }
+
+/* All box text uses the Services style: white with a 1px black shadow
+   (h2 titles keep their own, slightly stronger shadow) */
+#referrals, #services, #about, #projects, #skills, #contact{
+  color: whitesmoke;
+  text-shadow: 1px 1px black;
+}
+#referrals a, #services a, #about a, #projects a, #skills a, #contact a{
+  color: whitesmoke;
+  text-decoration: underline;
+}
 
 #project-holder{
   position: relative;
@@ -591,6 +621,14 @@ footer div{
 /*Services*/
 #services{
   visibility: hidden;
+  overflow-y: auto;   /* longer list scrolls inside its box */
+  max-height: 100%;
+}
+
+/* Slim, see-through scrollbars inside the coloured boxes */
+#referrals, #services, #about, #projects, #skills, #contact{
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 245, 245, .65) transparent;
 }
 
 #serviceHolder{
@@ -643,30 +681,14 @@ footer div{
   }
 }
 
-#referralsTab:hover{  
-  /*I think I have to use javascript*/
-  background-color: #DD4124;
-  }
-#servicesTab:hover{  
-  /*I think I have to use javascript*/
-  background-color: #D2691E;
-  }
-#aboutTab:hover{  
-  /*I think I have to use javascript*/
-  background-color: #EFC050;
-  }
-#projectsTab:hover{  
-  /*I think I have to use javascript*/
-  background-color: #009B77;
-  }
-#skillsTab:hover{  
-  /*I think I have to use javascript*/
-  background-color: #98B4D4;
-  }
-#contactTab:hover{  
-  /*I think I have to use javascript*/
-  background-color: #B76BA3;
-  }
+@media (hover: hover) {
+  #referralsTab:hover{ background-color: #DD4124; }
+  #servicesTab:hover { background-color: #D2691E; }
+  #aboutTab:hover    { background-color: #EFC050; }
+  #projectsTab:hover { background-color: #009B77; }
+  #skillsTab:hover   { background-color: #98B4D4; }
+  #contactTab:hover  { background-color: #B76BA3; }
+}
 
 /*drainers and fillers*/
 .drainer{
@@ -683,126 +705,48 @@ footer div{
   z-index: 2;
 }
 
+/* Colour drains out of the tab, accelerating like liquid (timed with the drip in js.js) */
 .drainerDrain{
-  animation: drain 1s 1;
+  animation: drain .6s cubic-bezier(.55, 0, 1, .45) 1 forwards;
   z-index: -1;
 }
 
+/* Pane background: js.js draws a rising wavy liquid in here, then sets the solid colour class */
 .filler{
   width: 100%;
   height: 100%;
   position: absolute;
   top: 0;
   left: 0;
-  -webkit-transition-duration: 1s;
-  -moz-transition-duration: 1s;
-  -o-transition-duration: 1s;
-  transition-duration: 1s; 
-  transition-property: height;
-  transition-delay: 1s;
-  z-index: 2;
-}
-
-.refDrainerFill{
-  animation: referralsFill 1s 1;
-  animation-delay: .5s;
   z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* The pane's text stays hidden until the liquid is mostly up, but the liquid itself
+     must show from the moment the drop lands */
+  visibility: visible;
 }
 
-.servDrainerFill{
-  animation: servicesFill 1s 1;
-  animation-delay: .5s;
-  z-index: -1;
-}
-.abDrainerFill{
-  animation:  aboutFill 1s 1;
-  animation-delay: .5s;
-  z-index: -1;
-}
-.projDrainerFill{
-  animation: projectsFill 1s 1;
-  animation-delay: .5s;
-  z-index: -1;
-}
-.skilDrainerFill{
-  animation: skillsFill 1s 1;
-  animation-delay: .5s;
-  z-index: -1;
-}
-.conDrainerFill{
-  animation: contactFill 1s 1;
-  animation-delay: .5s;
-  z-index: -1;
+.filler svg{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-
-@keyframes referralsFill{
-  0% {
-    height: 0%;
-    background: #DD4124;
-  }
-  100%{
-    background-color: #DD4124;
-    height: 100%;
-  }
+/* Full-document overlay for the drip, falling drop and splash (height set by js.js) */
+#fx-layer{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 10;
 }
 
-@keyframes servicesFill{
-  0% {
-    height: 0%;
-    background: #D2691E;
-  }
-  100%{
-    background-color: #D2691E;
-    height: 100%;
-  }
-}
-
-@keyframes aboutFill{
-  0% {
-    height: 0%;
-    background: #EFC050;
-  }
-  100%{
-    background-color: #EFC050;
-    height: 100%;
-  }
-}
-
-@keyframes projectsFill{
-  0% {
-    height: 0%;
-    background: #009B77;
-  }
-  100%{
-    background-color: #009B77;
-    height: 100%;
-  }
-}
-
-@keyframes skillsFill{
-  0% {
-    height: 0%;
-    background: #98B4D4;
-  }
-  100%{
-    background-color: #98B4D4;
-    height: 100%;
-  }
-}
-
-@keyframes contactFill{
-  0% {
-    height: 0%;
-    background: #B76BA3;
-  }
-  100%{
-    background-color: #B76BA3;
-    height: 100%;
-  }
-}
-/* Next attempt*/
-            
 .container{
   width: 100%;
   height: 100%;             
@@ -812,184 +756,87 @@ footer div{
   position: relative;
 }
     
-    .shape{        
-        top: 4%;
-        border-radius: 50%;
-        border-top-right-radius: 0;
-        transform: rotate(-45deg);
-        margin-left: 20px;
-        position: absolute; 
-        -webkit-transition-duration: 1s;
-        -moz-transition-duration: 1s;
-        -o-transition-duration: 1s;
-        transition-duration: 1s; 
-        transition-property: height;             
-    }
-    
-    @keyframes referralsGrow{
-      0%{}
-      100%{height: 45px;width: 45px; left:13%;}
-    }
-    @keyframes servicesGrow{
-      0%{}
-      100%{height: 45px;width: 45px; left:27%;}
-    }
-    @keyframes aboutGrow{
-      0%{}
-      100%{height: 45px;width: 45px; left:40%;}
-    }
-    @keyframes projectsGrow{
-      0%{}
-      100%{height: 45px;width: 45px; left:53%;}
-    }
-    @keyframes skillsGrow{
-      0%{}
-      100%{height: 45px;width: 45px; left:68%;}
-    }
-    @keyframes contactGrow{
-      0%{}
-      100%{height: 45px;width: 45px; left:81%;}
-    }
 
-    .referralsDropGrow{
-      visibility: visible !important;
-      animation: referralsGrow 1s 1;
-      z-index: -1;
-    }
-    .servicesDropGrow{
-      visibility: visible !important;
-      animation: servicesGrow 1s 1;
-      z-index: -1;
-    }
-    
-    .aboutDropGrow{
-      visibility: visible !important;
-      animation: aboutGrow 1s 1;
-      z-index: -1;
-    }
-    
-    .projectsDropGrow{
-      visibility: visible !important;
-      animation: projectsGrow 1s 1;
-      z-index: -1;
-    }
-    
-    .skillsDropGrow{
-      visibility: visible !important;
-      animation: skillsGrow 1s 1;
-      z-index: -1;
-    }
-    
-    .contactDropGrow{
-      visibility: visible !important;
-      animation: contactGrow 1s 1;
-      z-index: -1;
-    }
-    
-    
-    .referralsDropFall{
-      visibility: visible !important;
-      animation: referralsDrop .75s 1;
-      z-index: -1;
-    }
+/* ===== Mobile layout (800px wide and below) ===== */
+@media screen and (max-width: 800px) {
+  /* Tabs in two columns sitting directly above their panes
+     (Referrals / Services / About over the left box, Projects / Skills / Contact over the right),
+     so each drop falls straight down into its own box */
+  #nav-span{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    column-gap: 6%;
+  }
+  #nav-span > div{
+    width: auto;
+    min-width: 0;
+    padding: 0 .2em;
+    height: 2em;
+    line-height: 2em;
+  }
 
-    @keyframes referralsDrop{
-      0%{top:0; height: 45px;width: 45px; left: 13%;}
-      100%{top: 100%; height: 45px;width: 45px; }
-    }
-
-    .servicesDropFall{
-      visibility: visible !important;
-      animation: servicesDrop .75s 1;
-      z-index: -1;
-    }
-
-    @keyframes servicesDrop{
-      0%{top:0; height: 45px;width: 45px; left: 27%;}
-      100%{top: 100%; height: 45px;width: 45px;}
-    }
-
-    .aboutDropFall{
-      visibility: visible !important;
-      animation: aboutDrop .75s 1;
-      z-index: -1;
-    }
-
-    @keyframes aboutDrop{
-      0%{top:0; height: 45px;width: 45px; left:40%;}
-      100%{top: 100%; height: 45px;width: 45px;}
-    }
-    .projectsDropFall{
-      visibility: visible !important;
-      animation: projectsDrop .75s 1;
-      z-index: -1;
-    }
-
-    @keyframes projectsDrop{
-      0%{top:0; height: 45px;width: 45px; left:53%;}
-      100%{top: 100%; height: 45px;width: 45px; }
-    }
-
-    .skillsDropFall{
-      visibility: visible !important;
-      animation: skillsDrop .75s 1;
-      z-index: -1;
-    }
-
-    @keyframes skillsDrop{
-      0%{top:0; height: 45px;width: 45px; left:68%;}
-      100%{top: 100%; height: 45px;width: 45px;}
-    }
-
-    .contactDropFall{
-      visibility: visible !important;
-      animation: contactDrop .75s 1;
-      z-index: -1;
-    }
-
-    @keyframes contactDrop{
-      0%{top:0; height: 45px;width: 45px; left:81%;}
-      100%{top: 100%; height: 45px;width: 45px;}
-    }
-
-    .container div{
-        width: 10px;
-        height: 10px;
-    }
-
-    #referralDrop{
-      left: 14%;
-      background-color: #DD4124;
-      visibility: hidden;
-    }
-
-    #servicesDrop{
-      left: 28%;
-      background-color: #D2691E;
-      visibility: hidden;
-    }
-
-    #aboutDrop{
-      left: 41%;
-      background-color: #EFC050;
-      visibility: hidden;
-    }
-
-    #projectsDrop{
-      left: 54%;
-      background-color: #009B77;
-      visibility: hidden;
-    }
-
-    #skillsDrop{
-      left: 69%;
-      background-color: #98B4D4;
-      visibility: hidden;
-    }
-
-    #contactDrop{
-      left: 82%;
-      background-color: #B76BA3;
-      visibility: hidden;
-    }
-    
+  /* Page is exactly one screen tall: the boxes stretch to the bottom (footer underneath)
+     and anything that doesn't fit scrolls inside its box */
+  body{
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  header, #under-header{
+    flex-shrink: 0;
+  }
+  #body-content{
+    flex: 1 1 0;
+    min-height: 16em;   /* very short screens (landscape): page scrolls instead of squashing */
+    display: grid;
+    grid-template-columns: 47% 6% 47%;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-bottom: 0;
+  }
+  #referrals, #services, #about, #projects, #skills, #contact{
+    overflow-y: auto;
+    max-height: 100%;
+    padding-right: .25em;   /* keep text off the scrollbar */
+  }
+  /* Narrow column: smaller indents for the services list */
+  .service div{
+    padding-left: 0;
+  }
+  .service p{
+    margin-left: .6em;
+  }
+  #left-pane, #right-pane{
+    float: none;
+    width: auto;
+    height: auto;
+    top: 0;
+    margin-top: 1.25em;
+    /* breathing room so text doesn't touch the edges of the coloured box */
+    padding: .4em .6em .8em;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  #vertical{
+    width: auto;
+    margin-top: 1.25em;
+  }
+  #vertical hr{
+    height: 100%;
+  }
+  .stretch{
+    display: none;
+  }
+  /* Long words (e.g. the email address) wrap instead of spilling out of the box */
+  #left-pane, #right-pane{
+    overflow-wrap: anywhere;
+  }
+  footer{
+    position: static;
+    grid-column: 1 / -1;
+    height: auto;
+    padding: .5em 0;
+  }
+}
